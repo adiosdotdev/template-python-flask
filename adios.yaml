@@ -1,0 +1,12 @@
+runtime: python@3.13
+build_cmd: python -m pip install --no-cache-dir -r requirements.txt
+scaffold_cmd: cp -rn /app/. /workspace/ && rm -f /workspace/adios.yaml
+start_cmd: python -m gunicorn --bind 0.0.0.0:${PORT:-8080} --workers ${GUNICORN_WORKERS:-2} --worker-class ${GUNICORN_WORKER_CLASS:-gthread} app:app
+env:
+    GUNICORN_WORKER_CLASS: gthread
+    GUNICORN_WORKERS: "2"
+    PORT: "8080"
+    PYTHONUNBUFFERED: "1"
+    SECRET_KEY: secret://SECRET_KEY
+secrets:
+    SECRET_KEY: secret://generate:64
